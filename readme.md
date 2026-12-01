@@ -1,5 +1,5 @@
 ## Adding More Layers to k0 max
-_Note: should follow along the documentation if anything is wrong_
+_Note: I didn't make sure everything worked a second time so follow along the documentation if anything is wrong_
 
 ### Step 1: Install QMK MSYS or other
 [https://docs.qmk.fm/newbs_getting_started#set-up-your-environment]
