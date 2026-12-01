@@ -22,6 +22,7 @@ Step 4: Add to qmk_firmware/keyboards/keychron/k0_max/config.h with text editor
 #define DYNAMIC_KEYMAP_LAYER_COUNT 6
 ```
 Step 5: Edit to match in qmk_firmware/keyboards/keychron/k0_max/keymaps/keychron/keymap.c 
+Make other keymap changes if desired.
 ```bash
 #include QMK_KEYBOARD_H
 #include "keychron_common.h"
@@ -94,7 +95,18 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][2] = {
 };
 #endif
 ```
+Step 6: compile again
+```bash
+qmk compile -kb keychron/k0_max -km keychron 
+```
 
+Step 7: Flash
+```bash
+qmk flash -kb keychron/k0_max -km keychron 
+```
+
+Or use [https://github.com/qmk/qmk_toolbox/releases]
+with qmk_firmware/keychron_k0_max_keychron.bin 
 
 
 See the [QMK build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and [make guide](https://docs.qmk.fm/#/getting_started_make_guide) for details. New to QMK? Start with the [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
