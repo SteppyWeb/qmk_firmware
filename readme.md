@@ -1,94 +1,114 @@
-# Keychron QMK Firmware
+## Adding More Layers to k0 max
+_Note: I didn't make sure everything worked a second time so follow along the documentation if anything is wrong_
 
-[![Star this repo](https://img.shields.io/github/stars/Keychron/qmk_firmware?style=social&label=Star%20this%20repo)](https://github.com/Keychron/qmk_firmware)
+### Step 1: Install QMK MSYS or other
+[https://docs.qmk.fm/newbs_getting_started#set-up-your-environment]
 
-![Keychron Keyboards](https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/main/docs/assets/hero-keychron-hardware-design.jpg)
-
-Official QMK firmware for Keychron and Lemokey keyboards. This repository contains the firmware source, build configurations, and keymaps for 63+ boards across the Q, Q HE, Q Max, K HE, K Max, K Pro, V, V Max, C Pro, S, X, and Lemokey series.
-
-## Why Open Source?
-
-Keychron is the first major keyboard brand to fully open-source both its [firmware](https://github.com/Keychron/qmk_firmware) and [hardware design](https://github.com/Keychron/Keychron-Keyboards-Hardware-Design). We believe you should be able to see, verify, and modify every line of code that runs on your keyboard. Open source means full transparency — no black boxes between you and your hardware.
-
-We also want to build something bigger than what any single company can do alone. By opening our firmware to the community, developers and enthusiasts can push what keyboards are capable of — custom keymaps, new features, creative workflows — and those contributions make every Keychron keyboard better for everyone.
-
-## Features
-
-- **Hall Effect magnetic switch support** — adjustable actuation and rapid trigger on HE boards
-- **Wireless connectivity** — Bluetooth 5.1 and 2.4 GHz firmware for wireless models
-- **[Keychron Launcher](https://launcher.keychron.com/)** — remap keys, tune HE settings, and configure lighting from your browser with no setup
-- **RGB Matrix lighting** — per-key RGB effects and customization
-- **Multiple layout variants** — ANSI, ISO, and JIS for every supported board
-- **Full QMK feature set** — layers, tap-dance, combos, macros, encoders, OLED, and more
-
-## Getting Started
-
-### Option A: Use Keychron Launcher (no code required)
-
-If you just want to remap keys, tune Hall Effect settings, or change lighting, you don't need to build firmware:
-
-1. Open [Keychron Launcher](https://launcher.keychron.com/) in a Chromium-based browser such as Google Chrome, Microsoft Edge, Brave, Opera, or Vivaldi
-2. Connect your Keychron keyboard via USB
-3. Remap keys, configure layers, adjust lighting, and fine-tune HE sensitivity — changes apply instantly
-
-Keychron Launcher works out of the box with no JSON import required, and supports features beyond VIA such as Hall Effect actuation point tuning and rapid trigger configuration. Safari and other non-Chromium browsers will not work with Keychron Launcher.
-
-### Option B: Build from source
-
-Set up your build environment and compile custom firmware:
-
+### Step 2: Clone Keychron QMK Repo
+Dependency
 ```bash
-python3 -m pip install qmk
-qmk setup Keychron/qmk_firmware
-qmk compile -kb keychron/q1_he/ansi_encoder -km keychron
-qmk flash -kb keychron/q1_he/ansi_encoder -km keychron
+winget install git.git
+```
+```bash
+git clone --recurse-submodules https://github.com/Keychron/qmk_firmware/
+```
+### Step 3: Test Environment
+```bash
+qmk compile -kb keychron/k0_max -km keychron
+```
+### Step 4: Add to qmk_firmware/keyboards/keychron/k0_max/config.h with text editor
+```bash
+/* Adding 2 layers to VIA */
+#define DYNAMIC_KEYMAP_LAYER_COUNT 6
+```
+### Step 5: Edit to match in qmk_firmware/keyboards/keychron/k0_max/keymaps/keychron/keymap.c 
+Make other keymap changes if desired.
+```bash
+#include QMK_KEYBOARD_H
+#include "keychron_common.h"
+
+enum layers {
+    BASE,
+    FN,
+    L2,
+    L3,
+    L4,
+    L5,
+};
+
+// clang-format off
+const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
+    [BASE] = LAYOUT_tenkey_27(
+        KC_MUTE, KC_ESC,  KC_DEL,  KC_TAB,  KC_BSPC,
+        MC_1,    KC_NUM,  KC_PSLS, KC_PAST, KC_PMNS,
+        MC_2,    KC_P7,   KC_P8,   KC_P9,   KC_PPLS,
+        MC_3,    KC_P4,   KC_P5,   KC_P6,
+        MC_4,    KC_P1,   KC_P2,   KC_P3,
+        MO(FN),  KC_P0,            KC_PDOT, KC_PENT ),
+
+    [FN] = LAYOUT_tenkey_27(
+        UG_TOGG, BT_HST1, BT_HST2, BT_HST3, P2P4G,
+        _______, UG_NEXT, UG_VALU, UG_HUEU, _______,
+        _______, UG_PREV, UG_VALD, UG_HUED, _______,
+        _______, UG_SATU, UG_SPDU, KC_MPRV,
+        _______, UG_SATD, UG_SPDD, KC_MPLY,
+        _______, UG_TOGG,          KC_MNXT, _______),
+    [L2] = LAYOUT_tenkey_27(
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______,
+        _______, _______, _______, _______,
+        _______, _______,          _______, _______),
+    [L3] = LAYOUT_tenkey_27(
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______,
+        _______, _______, _______, _______,
+        _______, _______,          _______, _______),
+    [L4] = LAYOUT_tenkey_27(
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______,
+        _______, _______, _______, _______,
+        _______, _______,          _______, _______),
+    [L5] = LAYOUT_tenkey_27(
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______,
+        _______, _______, _______, _______,
+        _______, _______, _______, _______,
+        _______, _______,          _______, _______),
+};
+
+// clang-format on
+#if defined(ENCODER_MAP_ENABLE)
+const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][2] = {
+    [BASE] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
+    [FN]   = {ENCODER_CCW_CW(UG_VALD, UG_VALU)},
+    [L2]   = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
+    [L3]   = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
+    [L4]   = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
+    [L5]   = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
+};
+#endif
+```
+### Step 6: compile again
+```bash
+qmk compile -kb keychron/k0_max -km keychron 
 ```
 
-More build examples:
-
+### Step 7: Flash
 ```bash
-make keychron/q1_he/ansi_encoder:keychron
-make keychron/k8_pro/ansi/rgb:keychron
-make keychron/v1_max/ansi_encoder:keychron:flash
+qmk flash -kb keychron/k0_max -km keychron 
 ```
+Or use [https://github.com/qmk/qmk_toolbox/releases]
+with qmk_firmware/keychron_k0_max_keychron.bin 
+
 
 See the [QMK build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and [make guide](https://docs.qmk.fm/#/getting_started_make_guide) for details. New to QMK? Start with the [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
-
-## Supported Keyboards
-
-All board definitions live under [`keyboards/keychron/`](keyboards/keychron/) and [`keyboards/lemokey/`](keyboards/lemokey/).
-
-| Series | Boards | Type |
-|--------|--------|------|
-| **Q HE** | Q1 HE, Q2 HE, Q3 HE, Q4 HE, Q5 HE, Q6 HE, Q12 HE | Hall Effect, wireless |
-| **Q / Q Max** | Q0, Q1 v1/v2, Q1 Max, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q9 Plus, Q10, Q11, Q12, Q60, Q65 | Mechanical, various |
-| **K HE** | K2 HE, K4 HE, K6 HE, K8 HE, K10 HE | Hall Effect, wireless |
-| **K Max / K Pro** | K4 Max, K8 Max, K8 Pro, K9 Max | Mechanical, wireless |
-| **V / V Max** | V1, V1 8K, V1 Max, V2, V3, V4, V5, V5 Max, V6, V6 v2, V6 Max, V7, V8, V10 | Mechanical, wired/wireless |
-| **C Pro** | C1 Pro, C1 Pro v2, C1 Pro 8K, C2 Pro, C2 Pro v2, C2 Pro 8K, C3 Pro, C3 Pro 8K | Mechanical, wired |
-| **S / X** | S1, X0 | Mechanical |
-| **Lemokey** | L1 HE, P1 HE, P2 HE | Hall Effect gaming |
-
-Each board folder contains its own `readme.md` with exact build targets, product links, and reset instructions.
-
-## Hardware Design
-
-For PCB files, schematics, and hardware design resources, see the companion repository:
-
-[Keychron-Keyboards-Hardware-Design](https://github.com/Keychron/Keychron-Keyboards-Hardware-Design)
-
-## Community and Support
-
-- **Join the community**  
-  Join the [Keychron Discord](https://discord.com/invite/HAYbRrTsjN) to share builds, ask questions, and help grow the hardware modding community.
-- [Keychron Website](https://www.keychron.com)
-- [Keychron on Reddit](https://www.reddit.com/r/Keychron/)
-- [QMK Discord](https://discord.gg/qmk)
-- [QMK Documentation](https://docs.qmk.fm)
-
-## Contributing
-
-Contributions are welcome — whether it's a new keymap, a bug fix, or documentation improvement. See [`docs/contributing.md`](docs/contributing.md) for guidelines on submitting pull requests.
 
 ## License
 

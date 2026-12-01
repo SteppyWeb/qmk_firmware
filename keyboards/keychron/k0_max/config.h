@@ -98,5 +98,5 @@
 #define BL_CYCLE_KEY KC_MPLY
 #define FN_Z_KEY UG_SATD
 #define FN_J_KEY UG_HUED
-/* Added Stuff */
+/* Adding 2 layers to VIA */
 #define DYNAMIC_KEYMAP_LAYER_COUNT 6
