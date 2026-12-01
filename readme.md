@@ -1,14 +1,14 @@
 # Keychron QMK Firmware
 Adding More Layers to k0 max
 ### Option B: Build from source
-Dependency
-```bash
-winget install git.git
-```
 Step 1: Install QMK MSYS or other
 [https://docs.qmk.fm/newbs_getting_started#set-up-your-environment]
 
 Step 2: Clone Keychron QMK Repo
+Dependency
+```bash
+winget install git.git
+```
 ```bash
 git clone --recurse-submodules https://github.com/Keychron/qmk_firmware/
 ```
