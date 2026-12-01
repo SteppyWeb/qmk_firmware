@@ -1,10 +1,10 @@
 # Keychron QMK Firmware
-Adding More Layers to k0 max
-### Option B: Build from source
+## Adding More Layers to k0 max
+
 ### Step 1: Install QMK MSYS or other
 [https://docs.qmk.fm/newbs_getting_started#set-up-your-environment]
 
-###Step 2: Clone Keychron QMK Repo
+### Step 2: Clone Keychron QMK Repo
 Dependency
 ```bash
 winget install git.git
