@@ -2,14 +2,14 @@
 Adding More Layers to k0 max
 ### Option B: Build from source
 
-Step 1:
-Download qmk for windows
-[https://msys.qmk.fm/]
-or other [https://docs.qmk.fm/newbs_getting_started#set-up-your-environment]
-
-Step 2:
-Clone Keychron repository
+Step 1: Install QMK with Python Install Manager
 ```bash
+winget install 9NQ7512CXL7T
+python3 -m pip install qmk
+```
+Step 2: Clone Keychron QMK Repo
+```bash
+winget install git.git
 git clone --recurse-submodules https://github.com/Keychron/qmk_firmware/
 ```
 Step 3:
