@@ -1,10 +1,10 @@
 # Keychron QMK Firmware
 Adding More Layers to k0 max
 ### Option B: Build from source
-Step 1: Install QMK MSYS or other
+### Step 1: Install QMK MSYS or other
 [https://docs.qmk.fm/newbs_getting_started#set-up-your-environment]
 
-Step 2: Clone Keychron QMK Repo
+###Step 2: Clone Keychron QMK Repo
 Dependency
 ```bash
 winget install git.git
@@ -12,16 +12,16 @@ winget install git.git
 ```bash
 git clone --recurse-submodules https://github.com/Keychron/qmk_firmware/
 ```
-Step 3: Test Environment
+### Step 3: Test Environment
 ```bash
 qmk compile -kb keychron/k0_max -km keychron
 ```
-Step 4: Add to qmk_firmware/keyboards/keychron/k0_max/config.h with text editor
+### Step 4: Add to qmk_firmware/keyboards/keychron/k0_max/config.h with text editor
 ```bash
 /* Adding 2 layers to VIA */
 #define DYNAMIC_KEYMAP_LAYER_COUNT 6
 ```
-Step 5: Edit to match in qmk_firmware/keyboards/keychron/k0_max/keymaps/keychron/keymap.c 
+### Step 5: Edit to match in qmk_firmware/keyboards/keychron/k0_max/keymaps/keychron/keymap.c 
 Make other keymap changes if desired.
 ```bash
 #include QMK_KEYBOARD_H
@@ -95,16 +95,15 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][2] = {
 };
 #endif
 ```
-Step 6: compile again
+### Step 6: compile again
 ```bash
 qmk compile -kb keychron/k0_max -km keychron 
 ```
 
-Step 7: Flash
+### Step 7: Flash
 ```bash
 qmk flash -kb keychron/k0_max -km keychron 
 ```
-
 Or use [https://github.com/qmk/qmk_toolbox/releases]
 with qmk_firmware/keychron_k0_max_keychron.bin 
 
